@@ -1,4 +1,4 @@
-#include"User.h"
+﻿#include"User.h"
 #include<iostream>
 using namespace std;
 User::User() :m_name("unkown"), m_id(0), m_isadmin(0), m_count(0)

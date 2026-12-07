@@ -1,4 +1,4 @@
-#include"BookManage.h"
+ï»¿#include"BookManage.h"
 using namespace std;
 const string BOOKS = "books.txt";
 const string USER = "user.txt";
@@ -26,14 +26,14 @@ void BookManage::Login(const std::string& name, int id)
 	}
 	if (found)
 	{
-		cout << "»¶Ó­»ØÀ´" << endl;
+		cout << "æ¬¢è¿Žå›žæ¥" << endl;
 		system("pause");
 		system("cls");
 	}
 	else
 	{
 		ofs << name << "," << id << endl;
-		cout << "×¢²á³É¹¦" << endl;
+		cout << "æ³¨å†ŒæˆåŠŸ" << endl;
 		system("pause");
 		system("cls");
 	}
@@ -42,14 +42,14 @@ void BookManage::Login(const std::string& name, int id)
 }
 void BookManage::ShowManu()
 {
-	cout << "»¶Ó­Ê¹ÓÃÍ¼Êé¹ÜÀíÏµÍ³" << endl;
-	cout << "ÇëÑ¡ÔñÒªÊ¹ÓÃµÄ¹¦ÄÜ£º" << endl;
-	cout << "1.½èÊé" << endl;
-	cout << "2.»¹Êé" << endl;
-	cout << "3.ÌíÊé" << endl;
-	cout << "4.²éÊé" << endl;
-	cout << "5.²é¿´½èÊé¼ÇÂ¼" << endl; //¹ÜÀíÔ±ÓµÓÐÈ¨ÏÞ£¬ÓÃ»§Ö»ÄÜ¿´¼û×Ô¼ºµÄ¼ÇÂ¼
-	cout << "0.ÍË³ö" << endl;
+	cout << "æ¬¢è¿Žä½¿ç”¨å›¾ä¹¦ç®¡ç†ç³»ç»Ÿ" << endl;
+	cout << "è¯·é€‰æ‹©è¦ä½¿ç”¨çš„åŠŸèƒ½ï¼š" << endl;
+	cout << "1.å€Ÿä¹¦" << endl;
+	cout << "2.è¿˜ä¹¦" << endl;
+	cout << "3.æ·»ä¹¦" << endl;
+	cout << "4.æŸ¥ä¹¦" << endl;
+	cout << "5.æŸ¥çœ‹å€Ÿä¹¦è®°å½•" << endl; //ç®¡ç†å‘˜æ‹¥æœ‰æƒé™ï¼Œç”¨æˆ·åªèƒ½çœ‹è§è‡ªå·±çš„è®°å½•
+	cout << "0.é€€å‡º" << endl;
 }
 void BookManage::BorrowBooks(const std::string& name,int id)
 {
@@ -58,13 +58,13 @@ void BookManage::BorrowBooks(const std::string& name,int id)
 	ofstream log(LOG,ios::app);
 	if (!ifs.is_open()||!temp.is_open()||!log.is_open())
 	{
-		cout << "Ã»ÓÐÊé¼®»ò¼ÓÔØÊ§°Ü" << endl;
+		cout << "æ²¡æœ‰ä¹¦ç±æˆ–åŠ è½½å¤±è´¥" << endl;
 		return;
 	}
 	else
 	{
 		string name1,name2;
-		cout << "ÇëÊäÈëÄãÒªÕÒµÄÊé¼®Ãû³ÆºÍ×÷ÕßÃû£º" << endl;
+		cout << "è¯·è¾“å…¥ä½ è¦æ‰¾çš„ä¹¦ç±åç§°å’Œä½œè€…åï¼š" << endl;
 		cin >> name1>>name2;
 		Book b(name1,name2);
 		string line;
@@ -74,16 +74,16 @@ void BookManage::BorrowBooks(const std::string& name,int id)
 			string lname = line.substr(0, line.find(','));
 			if (lname == name1)
 			{
-				cout << "ÕÒµ½ÁË:" <<line << endl;
-				size_t pos = line.find("ÒÑ½è³ö");
+				cout << "æ‰¾åˆ°äº†:" <<line << endl;
+				size_t pos = line.find("å·²å€Ÿå‡º");
 				if (pos != string::npos)
 				{
-					cout << "¸ÃÊé¼®ÒÑ±»½è³ö£¬ÇëÑ¡ÔñÆäËûÊé¼®" << endl;
+					cout << "è¯¥ä¹¦ç±å·²è¢«å€Ÿå‡ºï¼Œè¯·é€‰æ‹©å…¶ä»–ä¹¦ç±" << endl;
 					return;
 				}
 				else
 				{
-					temp << line << "(ÒÑ½è³ö)" << endl;
+					temp << line << "(å·²å€Ÿå‡º)" << endl;
 					Record r(name, name1);
 					log << name << " " << name1 << endl;
 					found = true;
@@ -95,15 +95,15 @@ void BookManage::BorrowBooks(const std::string& name,int id)
 		log.close();
 		if (remove(BOOKS.c_str())!=0||rename(TEMP.c_str(), BOOKS.c_str())!=0)
 		{
-			cout << "ÎÄ¼þÄÚÈÝÇ¨ÒÆ¹ý³Ì·¢Éú´íÎó" << endl;
+			cout << "æ–‡ä»¶å†…å®¹è¿ç§»è¿‡ç¨‹å‘ç”Ÿé”™è¯¯" << endl;
 		}
 		if (found)
 		{
-			cout << name1 << "ÒÑ³É¹¦½è³ö" << endl;
+			cout << name1 << "å·²æˆåŠŸå€Ÿå‡º" << endl;
 		}
 		else
 		{
-			cout << "Ã»ÓÐÕÒµ½¡¶" << name1 << "¡·" << endl;
+			cout << "æ²¡æœ‰æ‰¾åˆ°ã€Š" << name1 << "ã€‹" << endl;
 		}
 		return;
 	}
@@ -118,13 +118,13 @@ void BookManage::ReturnBooks(const std::string& name, int id)
 	Book b;
 	if (!ifs.is_open()||!temp.is_open()||!temp1.is_open()||!log.is_open())
 	{
-		cout << "¼ÓÔØÊ§°Ü" << endl;
+		cout << "åŠ è½½å¤±è´¥" << endl;
 		return;
 	}
 	else
 	{
 		string name1, name2;
-		cout << "ÇëÊäÈëÒª»¹µÄÊé¼®Ãû³ÆºÍ×÷ÕßÃû£º" << endl;
+		cout << "è¯·è¾“å…¥è¦è¿˜çš„ä¹¦ç±åç§°å’Œä½œè€…åï¼š" << endl;
 		cin >> name1>>name2;
 		Book b(name1, name2);
 		string line;
@@ -139,22 +139,22 @@ void BookManage::ReturnBooks(const std::string& name, int id)
 				size_t pos = line.find("(");
 				if (pos != string::npos)
 				{
-					line.erase(pos, string("(ÒÑ½è³ö)").length());
+					line.erase(pos, string("(å·²å€Ÿå‡º)").length());
 					string yline;
 					while (getline(log, yline))
 					{
 						size_t ypos = yline.find(name);
 						if (ypos != string::npos)
 						{
-							size_t pos1 = yline.find("Î´");
+							size_t pos1 = yline.find("æœª");
 							if (pos1 != string::npos)
 							{
 								found2 = true;
-								yline.replace(pos1, string("Î´»¹").length(), "ÒÑ»¹");
+								yline.replace(pos1, string("æœªè¿˜").length(), "å·²è¿˜");
 							}
 							else
 							{
-								cout << "´ËÈË²¢Î´½è³ö¸ÃÊé¼®£¬ÇëÖØÐÂ¼ì²é" << endl;
+								cout << "æ­¤äººå¹¶æœªå€Ÿå‡ºè¯¥ä¹¦ç±ï¼Œè¯·é‡æ–°æ£€æŸ¥" << endl;
 							}
 						}
 						temp1 << yline << endl;
@@ -162,7 +162,7 @@ void BookManage::ReturnBooks(const std::string& name, int id)
 				}
 				else
 				{
-					cout << "¸ÃÊé²¢Î´½è³ö£¬Çë¼ì²éÊÇ·ñÊäÈë´íÎó" << endl;
+					cout << "è¯¥ä¹¦å¹¶æœªå€Ÿå‡ºï¼Œè¯·æ£€æŸ¥æ˜¯å¦è¾“å…¥é”™è¯¯" << endl;
 					return;
 				}
 			}
@@ -175,15 +175,15 @@ void BookManage::ReturnBooks(const std::string& name, int id)
 		if (remove(BOOKS.c_str()) !=0|| rename(TEMP.c_str(), BOOKS.c_str()) !=0||
 			remove(LOG.c_str())!=0 || rename(TEMP1.c_str(), LOG.c_str())!=0)
 		{
-			cout << "ÎÄ¼þÇ¨ÒÆ¹ý³ÌÖÐ·¢Éú´íÎó" << endl;
+			cout << "æ–‡ä»¶è¿ç§»è¿‡ç¨‹ä¸­å‘ç”Ÿé”™è¯¯" << endl;
 		}
 		if (found1 == true && found2 == true)
 		{
-			cout << "¹é»¹³É¹¦£º¡¶" << name1 << "¡·ÇÒ¼ÇÂ¼ÒÑ¸üÐÂ" << endl;
+			cout << "å½’è¿˜æˆåŠŸï¼šã€Š" << name1 << "ã€‹ä¸”è®°å½•å·²æ›´æ–°" << endl;
 		}
 		else
 		{
-			cout << "¸ÃÊé¼®Î´¼ÇÂ¼ÔÚ¿â£¬ÇëÖØÐÂ¼ì²é" << endl;
+			cout << "è¯¥ä¹¦ç±æœªè®°å½•åœ¨åº“ï¼Œè¯·é‡æ–°æ£€æŸ¥" << endl;
 		}
 	}
 }
@@ -193,7 +193,7 @@ void BookManage::AddBooks()
 	Book b;
 	if (!ofs.is_open())
 	{
-		cout << "ÎÄ¼þ´ò¿ªÊ§°Ü£¡" << endl;
+		cout << "æ–‡ä»¶æ‰“å¼€å¤±è´¥ï¼" << endl;
 		return;
 	}
 	else
@@ -201,11 +201,11 @@ void BookManage::AddBooks()
 		string name, author;
 		double price;
 		int id;
-		cout << "ÇëÊäÈëÒªÌí¼ÓµÄÊéÃû£¬×÷Õß£¬¼Û¸ñºÍ±àºÅ£º" << endl;
+		cout << "è¯·è¾“å…¥è¦æ·»åŠ çš„ä¹¦åï¼Œä½œè€…ï¼Œä»·æ ¼å’Œç¼–å·ï¼š" << endl;
 		cin >> name >> author >> price >> id;
 		ofs << name <<","<< author <<","<< price <<","<< id << endl;
 		ofs.close();
-		cout << "ÒÑ±£´æ£º" << name << endl;
+		cout << "å·²ä¿å­˜ï¼š" << name << endl;
 		return;
 	}
 }
@@ -214,7 +214,7 @@ void BookManage::CheckBooks()
 	ifstream ifs(BOOKS);
 	if (!ifs.is_open())
 	{
-		cout << "Ã»ÓÐÊé¼®" << endl;
+		cout << "æ²¡æœ‰ä¹¦ç±" << endl;
 		return;
 	}
 	else
@@ -225,7 +225,7 @@ void BookManage::CheckBooks()
 			cout << line << endl;
 		}
 		ifs.close();
-		cout << "Êé¼®ÒÑ¼ÓÔØÍê³É" << endl;
+		cout << "ä¹¦ç±å·²åŠ è½½å®Œæˆ" << endl;
 		return;
 	}
 }
@@ -234,14 +234,14 @@ void BookManage::CheckRecord()
 	ifstream ifs(LOG,ios::in);
 	if (!ifs.is_open())
 	{
-		cout << "ÔÝÎ´½è¹ýÊé" << endl;
+		cout << "æš‚æœªå€Ÿè¿‡ä¹¦" << endl;
 		return;
 	}
 	else
 	{
-		//cout << "ÇëÑ¡Ôñ·½Ê½£º" << endl;
-		//cout << "1.°´Ê±¼ä²é¿´" << endl;
-		//cout << "2.°´ÊéÃû²é¿´" << endl;
+		//cout << "è¯·é€‰æ‹©æ–¹å¼ï¼š" << endl;
+		//cout << "1.æŒ‰æ—¶é—´æŸ¥çœ‹" << endl;
+		//cout << "2.æŒ‰ä¹¦åæŸ¥çœ‹" << endl;
 		//int select = 0;
 		//cin >> select;
 		string line;
@@ -250,7 +250,7 @@ void BookManage::CheckRecord()
 			cout << line << endl;
 		}
 		ifs.close();
-		cout << "¼ÇÂ¼¼ÓÔØÍê³É" << endl;
+		cout << "è®°å½•åŠ è½½å®Œæˆ" << endl;
 		return;
 	}
 }

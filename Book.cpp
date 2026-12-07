@@ -1,4 +1,4 @@
-#include"Book.h"
+﻿#include"Book.h"
 using namespace std;
 Book::Book():m_name("unkown"),m_author("unkown"),m_price(0.0),m_id(0)
 {

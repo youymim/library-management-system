@@ -1,4 +1,4 @@
-#include"Record.h"
+﻿#include"Record.h"
 using namespace std;
 Record::Record():m_uname("unkown"),m_bname("unkown"),time(0)
 {

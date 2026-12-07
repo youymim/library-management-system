@@ -1,17 +1,26 @@
-#include"bookmanage.h"
+ï»¿#include"bookmanage.h"
 #include<cstdlib>
+#ifdef _win32
+#define nominmax                // æ–°å¢ï¼šç¦æ­¢ windows.h å®šä¹‰ max/min å®
+#define win32_lean_and_mean     // å¯é€‰ï¼šå°‘åŒ…å«ä¸€äº›ç”¨ä¸åˆ°çš„ä¸œè¥¿
+#include<windows.h>
+#endif
 using namespace std;
 int main()
 {
+	#ifdef _WIN32
+		SetConsoleOutputCP(CP_UTF8);
+		SetConsoleCP(CP_UTF8);
+	#endif
 	BookManage bm;
-	cout << "µÇÂ¼»ò×¢²á" << endl;
+	cout << "ç™»å½•æˆ–æ³¨å†Œ" << endl;
 	string name;
 	int id;
-	cout << "ÇëÊäÈëĞÕÃûºÍ±àºÅ£º" << endl;
+	cout << "è¯·è¾“å…¥å§“åå’Œç¼–å·ï¼š" << endl;
 	cin >> name >> id;
 	int isadmin = 0;
-	cout << "ÊÇ·ñÎª¹ÜÀíÔ±£¿" << endl;
-	cout << "1.²»ÊÇ" << "   " << "2.ÊÇ" << endl;
+	cout << "æ˜¯å¦ä¸ºç®¡ç†å‘˜ï¼Ÿ" << endl;
+	cout << "1.ä¸æ˜¯" << "   " << "2.æ˜¯" << endl;
 	cin >> isadmin;
 	User u(name, id, isadmin);
 	bm.Login(name, id);
@@ -20,14 +29,14 @@ int main()
 		bm.ShowManu();
 		int select = 0;
 		cin >> select;
-		if (cin.fail())              // ¶ÁÊı×ÖÊ§°ÜÁË
+		if (cin.fail())              // è¯»æ•°å­—å¤±è´¥äº†
 		{
-			cin.clear();             // 1. Çå³ı´íÎó×´Ì¬
-			cin.ignore(numeric_limits<streamsize>::max(), '\n');  // 2. ÈÓµô»º³åÇøÀïµÄ×ÖÄ¸
-			cout << "ÊäÈëÎŞĞ§£¬ÇëÊäÈëÊı×Ö£¡" << endl;
+			cin.clear();             // 1. æ¸…é™¤é”™è¯¯çŠ¶æ€
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');  // 2. æ‰”æ‰ç¼“å†²åŒºé‡Œçš„å­—æ¯
+			cout << "è¾“å…¥æ— æ•ˆï¼Œè¯·è¾“å…¥æ•°å­—ï¼" << endl;
 			system("pause");
 			system("cls");
-			continue;                // 3. Ö±½Ó½øÈëÏÂÒ»È¦£¬²»Ö´ĞĞ switch
+			continue;                // 3. ç›´æ¥è¿›å…¥ä¸‹ä¸€åœˆï¼Œä¸æ‰§è¡Œ switch
 		}
 		switch (select)
 		{
@@ -47,10 +56,10 @@ int main()
 			bm.CheckRecord();
 			break;
 		case 0:
-			cout << "³É¹¦ÍË³ö" << endl;
+			cout << "æˆåŠŸé€€å‡º" << endl;
 			exit(0);
 		default:
-			cout << "Ã»ÓĞÕâ¸öÑ¡Ïî£¬ÇëÖØĞÂÊäÈë" << endl;
+			cout << "æ²¡æœ‰è¿™ä¸ªé€‰é¡¹ï¼Œè¯·é‡æ–°è¾“å…¥" << endl;
 			break;
 		}
 		system("pause");

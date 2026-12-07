@@ -1,0 +1,3 @@
+D:/CStudy/library-mgmt/build/CMakeFiles/library-system.dir
+D:/CStudy/library-mgmt/build/CMakeFiles/ALL_BUILD.dir
+D:/CStudy/library-mgmt/build/CMakeFiles/ZERO_CHECK.dir
